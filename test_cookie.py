@@ -34,7 +34,6 @@ def test_bypass(target_url: str):
         
         is_cf_challenge = (
             "Just a moment..." in text
-            or "challenge-platform" in text
             or "_cf_chl_opt" in text
             or (status in (403, 503) and "cloudflare" in text.lower())
         )

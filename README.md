@@ -57,7 +57,8 @@ cf-bypass/
 ├── .env.example                  # Template konfigurasi target & flaresolverr
 ├── .gitignore                    # Mengabaikan session rahasia & .env
 ├── config.py                     # Konfigurasi path & env
-├── flaresolverr_helper.py        # Core bypass client (menyimpan output ke sessions/)
+├── browser_bypass.py             # Bypass Turnstile / Managed Challenge via Native Browser Engine (Nodriver)
+├── flaresolverr_helper.py        # Core bypass client via FlareSolverr (menyimpan output ke sessions/)
 ├── test_cookie.py                # Verifikasi bypass menggunakan session dari sessions/
 ├── requirements.txt              # Dependensi proyek
 └── README.md                     # Dokumentasi
@@ -68,15 +69,28 @@ cf-bypass/
 ## 🛠️ Cara Penggunaan
 
 ### 1. Bypass Cloudflare & Simpan Session
-Jalankan helper untuk memecahkan challenge Cloudflare pada target:
+
+Tersedia dua metode bypass:
+
+#### **Opsi A: Native Browser Bypass (Rekomendasi Utama — Super Cepat ~4 detik)**
+Metode ini menggunakan engine CDP bawaan (`nodriver`) langsung pada browser Chrome tanpa terdeteksi bot flag oleh Cloudflare Turnstile:
 ```bash
 # Menggunakan TARGET_URL dari file .env
-python flaresolverr_helper.py
+python browser_bypass.py
 
-# Atau tentukan target langsung via argumen CLI:
+# Atau tentukan URL secara langsung:
+python browser_bypass.py https://lms.universitasbumigora.ac.id/
+```
+
+#### **Opsi B: FlareSolverr Service**
+Jika Anda menjalankan FlareSolverr service/container:
+```bash
+python flaresolverr_helper.py
+# Atau:
 python flaresolverr_helper.py https://example.com
 ```
-Skrip akan secara otomatis membuat/memperbarui file di dalam folder `sessions/`:
+
+Kedua opsi di atas otomatis mengekstrak dan menyimpan data sesi ke folder `sessions/`:
 * `sessions/cf_session.json`: Berisi cookies + User-Agent browser yang sesuai.
 * `sessions/cf_cookies.txt`: Header string cookies (format `k=v; k2=v2`) siap pakai untuk cURL/Postman.
 

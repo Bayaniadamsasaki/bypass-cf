@@ -16,6 +16,8 @@ cf_session.json
 cf_auth_session.json
 cf_cookies.txt
 
+flaresolverr/
+
 sessions/*
 !sessions/.gitkeep
 !sessions/*.example.*
