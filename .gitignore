@@ -1,38 +1,31 @@
-# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Caches & Environments
 .venv/
 venv/
 env/
 ENV/
 
-# Environment files & Secrets
 .env
 .env.local
 .env.*
 !.env.example
 
-# FlareSolverr / Cloudflare session files & cookies
 cf_session.json
 cf_auth_session.json
 cf_cookies.txt
 
-# Sessions directory: ignore real sessions, keep examples and .gitkeep
 sessions/*
 !sessions/.gitkeep
 !sessions/*.example.*
 !sessions/*.example
 
-# Reconnaissance & Dumped outputs
 git_file_list.txt
 *-dump/
 lms-source-dump/
 *.log
 
-# Editor & OS files
 .vscode/
 .idea/
 .DS_Store

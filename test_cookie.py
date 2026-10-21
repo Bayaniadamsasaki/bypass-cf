@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""
-Test Verifikasi Cloudflare Bypass.
-Menguji apakah cookie dan User-Agent yang tersimpan di sessions/cf_session.json
-dapat digunakan langsung untuk mengakses target tanpa memicu challenge Cloudflare.
-"""
 import sys
 import requests
 from config import TARGET, SESSION_FILE, COOKIE_FILE, SESSIONS_DIR, get_target
@@ -23,7 +18,6 @@ def test_bypass(target_url: str):
     print("=" * 60)
 
     try:
-        # Gunakan session helper yang otomatis memuat Cookie & User-Agent dari sessions/
         session = FlareSolverrClient.get_requests_session(SESSION_FILE)
     except Exception as e:
         print(f"[-] Gagal memuat session: {e}")
@@ -38,7 +32,6 @@ def test_bypass(target_url: str):
         status = response.status_code
         text = response.text
         
-        # Indikator challenge Cloudflare
         is_cf_challenge = (
             "Just a moment..." in text
             or "challenge-platform" in text

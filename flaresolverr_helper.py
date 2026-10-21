@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""
-FlareSolverr Helper - Modul Penyelesai Cloudflare Challenge.
-Menghubungkan ke instance FlareSolverr untuk memecahkan challenge anti-bot Cloudflare,
-mengambil token 'cf_clearance' dan User-Agent, serta menyimpannya ke folder sessions/.
-"""
 import requests
 import json
 import sys
@@ -36,10 +31,6 @@ class FlareSolverrClient:
             sys.exit(1)
 
     def get_page(self, url: str, max_timeout: int = 60000) -> Tuple[Dict[str, str], str, str]:
-        """
-        Request GET ke target melalui FlareSolverr untuk melewati challenge Cloudflare.
-        Mengembalikan (cookies, user_agent, html).
-        """
         payload = {
             "cmd": "request.get",
             "url": url,
@@ -57,7 +48,6 @@ class FlareSolverrClient:
         return cookies, user_agent, html
 
     def create_session(self, session_name: str = "cf_session") -> str:
-        """Membuat persistent session di FlareSolverr."""
         payload = {
             "cmd": "sessions.create",
             "session": session_name
@@ -67,7 +57,6 @@ class FlareSolverrClient:
         return self.session_id
 
     def get_with_session(self, url: str, max_timeout: int = 60000) -> Tuple[Dict[str, str], str, str]:
-        """Request GET menggunakan persistent session yang sudah dibuat."""
         if not self.session_id:
             raise RuntimeError("Session belum dibuat. Panggil create_session() terlebih dahulu.")
 
@@ -89,7 +78,6 @@ class FlareSolverrClient:
         return cookies, user_agent, html
 
     def destroy_session(self):
-        """Menghapus session FlareSolverr yang aktif."""
         if self.session_id:
             payload = {
                 "cmd": "sessions.destroy",
@@ -105,16 +93,11 @@ class FlareSolverrClient:
         session_file: Path = SESSION_FILE,
         cookie_file: Path = COOKIE_FILE
     ):
-        """
-        Menyimpan session (User-Agent + cookies) ke JSON dan header string ke TXT
-        di dalam direktori output (default: sessions/).
-        """
         session_path = Path(session_file)
         cookie_path = Path(cookie_file)
         session_path.parent.mkdir(parents=True, exist_ok=True)
         cookie_path.parent.mkdir(parents=True, exist_ok=True)
 
-        # Simpan full session JSON
         session_data = {
             "user_agent": user_agent,
             "cookies": cookies
@@ -123,7 +106,6 @@ class FlareSolverrClient:
             json.dump(session_data, f, indent=2)
         print(f"[+] Full session disimpan ke {session_path}")
 
-        # Simpan cookie header TXT untuk tools lain (curl/postman/dsb)
         cookie_header = "; ".join([f"{k}={v}" for k, v in cookies.items()])
         with open(cookie_path, "w", encoding="utf-8") as f:
             f.write(cookie_header)
@@ -131,10 +113,6 @@ class FlareSolverrClient:
 
     @staticmethod
     def get_requests_session(session_file: Path = SESSION_FILE) -> requests.Session:
-        """
-        Membaca session yang tersimpan dan mengembalikan requests.Session
-        yang sudah siap pakai (dengan Cookie dan User-Agent yang cocok).
-        """
         session_path = Path(session_file)
         if not session_path.exists():
             raise FileNotFoundError(f"Session file '{session_path}' tidak ditemukan.")
@@ -171,7 +149,6 @@ if __name__ == "__main__":
         has_clearance = "cf_clearance" in cookies
         print(f"[+] cf_clearance: {'DITEMUKAN' if has_clearance else 'TIDAK TERDETEKSI'}")
 
-        # Simpan hasil session ke folder sessions/
         client.save_session(cookies, user_agent)
         print("\n[+] Selesai. Anda sekarang dapat menjalankan 'python test_cookie.py' untuk memverifikasi.")
     except Exception as e:

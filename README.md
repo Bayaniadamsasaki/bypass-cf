@@ -91,7 +91,3 @@ response = session.get("https://example.com/api/data")
 print(response.status_code, response.text[:200])
 ```
 
----
-
-## 🔒 Keamanan
-Semua file session asli di dalam folder `sessions/` (`cf_session.json`, `cf_cookies.txt`) serta `.env` sudah diabaikan oleh `.gitignore` sehingga aman dari kebocoran ke Git repository.
