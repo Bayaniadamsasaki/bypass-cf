@@ -1,6 +1,21 @@
-# Force Cloudflare
+<div align="center">
 
-Toolkit Python sederhana untuk melewati tantangan bot/Turnstile **Cloudflare** menggunakan **FlareSolverr**. Toolkit ini mengambil token `cf_clearance` dan User-Agent yang sesuai, menyimpannya ke dalam folder `sessions/`, serta menyediakan interface Python `requests.Session` yang siap digunakan untuk request berikutnya.
+# 🛡️ cf-bypass
+### *Bypass Cloudflare Challenges & Manage Sessions Effortlessly*
+
+[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Cloudflare](https://img.shields.io/badge/Cloudflare-Turnstile%20Bypass-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://www.cloudflare.com/)
+[![FlareSolverr](https://img.shields.io/badge/FlareSolverr-Integrated-orange?style=for-the-badge)](https://github.com/FlareSolverr/FlareSolverr)
+[![Docker](https://img.shields.io/badge/Docker-Supported-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+
+<p align="center">
+  <b>Toolkit Python untuk melewati verifikasi bot & Turnstile Cloudflare menggunakan FlareSolverr.</b><br>
+  Otomatis mengekstrak token <code>cf_clearance</code>, menyelaraskan User-Agent, dan menghasilkan <code>requests.Session</code> yang siap pakai.
+</p>
+
+[🚀 Prasyarat](#-prasyarat) • [📦 Instalasi](#-instalasi) • [📁 Struktur](#-struktur-direktori) • [🛠️ Penggunaan](#️-cara-penggunaan)
+
+</div>
 
 ---
 
@@ -32,7 +47,7 @@ Toolkit Python sederhana untuk melewati tantangan bot/Turnstile **Cloudflare** m
 ## 📁 Struktur Direktori
 
 ```text
-force-cloudflare/
+cf-bypass/
 ├── sessions/                     # Folder penyimpanan session & cookies
 │   ├── .gitkeep
 │   ├── cf_cookies.example.txt    # Contoh format header cookies TXT
