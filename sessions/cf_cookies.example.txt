@@ -1,0 +1,1 @@
+cf_clearance=example_token_value_here; session_id=example_cookie_value
